@@ -5,7 +5,7 @@ Basic steps:
 1. Collect images of a checkerboard pattern from each camera using [getImages.py](capture/getImages.py).
 2. Get camera matrix from [camera_calibration_intrinsics.py](calibration/camera_calibration_intrinsics.py).
 3. Get camera extrinsics from [camera_calibration_extrinsics.py](calibration/camera_calibration_extrinsics.py).
-4. Triangulate and visualize 3D pose from 2D detections using [triangulation.py](triangulation.py).
+4. Triangulate and visualize 3D pose from 2D detections using [run_offline.py](scripts/run_offline.py).
 
 
 ## Setup
@@ -34,8 +34,16 @@ source venv/bin/activate
 
 Install dependencies:
 ```
-pip install -r requirements.txt
+python -m pip install -e .
 ```
+
+This installs the reusable `utils_3D` and keypoint-mapping modules. Install optional dependencies with `python -m pip install -e ".[vision,visualization]"` when using the OpenCV helpers and plotting modules.
+
+For ROS, install the same package into the Python environment used to run the ROS node before building the workspace:
+```
+python3 -m pip install -e /path/to/multi-camera-human-pose-estimation
+```
+
 
 ### Config
 Update the [config.py](config.py) file with the correct camera index values for your setup. If you don't know the camera index, you can run `python capture/getImages.py --list --show` to see the available cameras and their indices.
@@ -75,9 +83,9 @@ To test the camera positioning/feed without recording, run the [multi_cam_vid_ca
 python capture/multi_cam_vid_capture.py --test
 ```
 ### 3D Triangulation and Visualization
-Run the [triangulation.py](triangulation.py) script to see the results of the triangulation.
+Run the [run_offline.py](scripts/run_offline.py) script to see the results of the triangulation.
 ```
-python triangulation.py
+python scripts/run_offline.py
 ```
 
 

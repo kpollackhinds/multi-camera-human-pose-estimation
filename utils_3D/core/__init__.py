@@ -1,0 +1,1 @@
+"""Core camera geometry and triangulation utilities."""

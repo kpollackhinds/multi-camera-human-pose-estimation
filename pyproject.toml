@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-camera-human-pose-estimation"
+version = "0.1.0"
+description = "Reusable multi-camera pose estimation and triangulation modules"
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+vision = ["opencv-python"]
+visualization = ["plotly", "rerun-sdk"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["utils_3D*", "inference", "inference.yolov11*"]

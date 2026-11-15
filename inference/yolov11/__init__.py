@@ -1,0 +1,1 @@
+"""YOLO pose inference and keypoint definitions."""
