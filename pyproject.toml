@@ -10,7 +10,7 @@ requires-python = ">=3.10"
 dependencies = ["numpy"]
 
 [project.optional-dependencies]
-vision = ["opencv-python"]
+vision = ["opencv-python", "OneEuroFilter"]
 visualization = ["plotly", "rerun-sdk"]
 
 [tool.setuptools.packages.find]

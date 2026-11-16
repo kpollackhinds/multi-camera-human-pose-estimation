@@ -37,17 +37,18 @@ Install dependencies:
 python -m pip install -e .
 ```
 
-This installs the reusable `utils_3D` and keypoint-mapping modules. Install optional dependencies with `python -m pip install -e ".[vision,visualization]"` when using the OpenCV helpers and plotting modules.
+This installs the reusable `utils_3D` and keypoint-mapping modules. Install optional dependencies with `python -m pip install -e ".[vision,visualization]"` for the offline pipeline and plotting. The `vision` extra includes OpenCV and the One Euro filter; `visualization` is not needed for ROS or headless runs.
 
 For ROS, install the same package into the Python environment used to run the ROS node before building the workspace:
 ```
-python3 -m pip install -e /path/to/multi-camera-human-pose-estimation
+python3 -m pip install -e "/path/to/multi-camera-human-pose-estimation[vision]"
 ```
 
 
 ### Config
 Update the [config.py](config.py) file with the correct camera index values for your setup. If you don't know the camera index, you can run `python capture/getImages.py --list --show` to see the available cameras and their indices.
 
+The ROS node uses a separate [config.py](ros/ros2_triangulation_control_ws/src/pose_control_pkg/pose_control_pkg/config.py). Keep its camera and path settings up to date separately. The default paths in both files are relative to the process's working directory; run from the repository root or use absolute paths. Rebuild the ROS package after editing its config unless it was built with `colcon build --symlink-install`.
 
 ### Camera Calibration (Intrinsics)
 Gather at least 10-20 images of the checkerboard pattern from different angles and positions for each camera using [getImages.py](capture/getImages.py). Press 's' to save each image, and 'esc' to exit the camera feed when done.
@@ -87,6 +88,7 @@ Run the [run_offline.py](scripts/run_offline.py) script to see the results of th
 ```
 python scripts/run_offline.py
 ```
+To process frames without opening the visualization, run `python scripts/run_offline.py --no-visualization`. Use `--start_frame` and `--end_frame` to select a frame range (the end is exclusive). The ROS node uses the same processing pipeline without visualization.
 
 
 ## Math
