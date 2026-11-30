@@ -39,10 +39,29 @@ python -m pip install -e .
 
 This installs the reusable `utils_3D` and keypoint-mapping modules. Install optional dependencies with `python -m pip install -e ".[vision,visualization]"` for the offline pipeline and plotting. The `vision` extra includes OpenCV and the One Euro filter; `visualization` is not needed for ROS or headless runs.
 
-For ROS, install the same package into the Python environment used to run the ROS node before building the workspace:
+For ROS, use the same Python environment to install the project and build the
+node. The generated `pose_publisher` launcher uses the interpreter that ran
+`colcon`, not necessarily the `python` currently on your `PATH`. Source your
+ROS distribution first, then, from the repository root:
+
+```bash
+# Create this only if you do not already have a compatible venv.
+python3 -m venv --system-site-packages venv
+source venv/bin/activate
+python -m pip install -e ".[vision]"
+cd ros/ros2_triangulation_control_ws
+python "$(command -v colcon)" build --packages-select pose_control_pkg
+source install/setup.bash
+ros2 run pose_control_pkg pose_publisher
 ```
-python3 -m pip install -e "/path/to/multi-camera-human-pose-estimation[vision]"
-```
+
+The virtual environment must use a Python version compatible with your ROS
+installation. `--system-site-packages` makes system-installed ROS build tools
+available to the virtual environment; sourcing ROS makes its Python modules
+available. If you already built the package with a different Python, rebuild
+it as shown above so the launcher points to the environment containing
+`utils_3D` and the `vision` dependencies. In new terminals, source ROS, activate
+the virtual environment, and source the workspace's `install/setup.bash`.
 
 
 ### Config
