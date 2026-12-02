@@ -25,7 +25,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'pose_publisher = pose_control_pkg.pose_publisher:main'
+            'pose_publisher = pose_control_pkg.pose_publisher:main',
+            'pose_executor = pose_control_pkg.pose_executor:main'
         ],
     },
 )
